@@ -1,0 +1,64 @@
+.auth-section {
+  min-height: 100vh;
+  background-image:
+    linear-gradient(rgba(193, 193, 193, 0.52), rgba(20, 18, 35, 0.52)),
+    url("../images/home-background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.auth-card {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+}
+
+.auth-card,
+.auth-card:hover {
+  transform: none !important;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+}
+
+.auth-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: rgba(115, 102, 153, 0.14);
+  color: #54456b;
+  font-size: 1.25rem;
+}
+
+.auth-input {
+  border-radius: 10px;
+  border: 1px solid #d6d3e0;
+  font-size: 0.95rem;
+}
+
+.auth-input:focus {
+  border-color: #736699;
+  box-shadow: 0 0 0 0.22rem rgba(115, 102, 153, 0.2);
+}
+
+.auth-btn {
+  background-color: #65578a;
+  border-color: #65578a;
+  border-radius: 10px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.auth-btn:hover,
+.auth-btn:focus {
+  background-color: #514473;
+  border-color: #514473;
+  transform: translateY(-1px);
+}
+
+.auth-link {
+  color: #65578a;
+}
+
+.auth-link:hover {
+  color: #443863;
+  text-decoration: underline !important;
+}
