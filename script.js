@@ -6,15 +6,14 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBcYqJXeOMJQTDloW6zisz-HPx1MPuu4I",
-  authDomain: "scientific-conference-d56ea.firebaseapp.com",
-  databaseURL:
-    "https://scientific-conference-d56ea-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "scientific-conference-d56ea",
-  storageBucket: "scientific-conference-d56ea.appspot.com",
-  messagingSenderId: "321832621840",
-  appId: "1:321832621840:web:6d9f28994c26dbb09b1788",
-  measurementId: "G-1ZVJZBWXQV",
+  apiKey: "AIzaSyC1P4lTY5-mN9bJfzVqyVtWCjpGa46q05U",
+  authDomain: "conference-2027-ef3bf.firebaseapp.com",
+  databaseURL: "https://conference-2027-ef3bf-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "conference-2027-ef3bf",
+  storageBucket: "conference-2027-ef3bf.firebasestorage.app",
+  messagingSenderId: "833827114736",
+  appId: "1:833827114736:web:b83a537e797e2d254b7c35",
+  measurementId: "G-V5HEV6ED8Q"
 };
 
 const institutions = [
@@ -222,7 +221,7 @@ form.addEventListener("submit", async (e) => {
   const thematicDirection = document.getElementById("thematic-direction").value;
   const software = document.getElementById("software").value;
 
-  await push(ref(db, "messages"), {
+  await push(ref(db, "requests"), {
     firstName,
     surname,
     lastName,
