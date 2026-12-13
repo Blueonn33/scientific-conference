@@ -34,27 +34,62 @@ function validateEmail(input) {
   return valid;
 }
 
+async function hashPassword(password) {
+  if (!window.argon2) {
+    throw new Error("argon2-browser не е зареден.");
+  }
+
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+
+  const result = await window.argon2.hash({
+    pass: password,
+    salt,
+    type: window.argon2.ArgonType.Argon2id,
+    mem: 65536, // 64 MiB
+    time: 2,
+    parallelism: 4,
+    hashLen: 32,
+  });
+
+  return result.encoded;
+}
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  const isEmailValid = validateEmail(document.getElementById("email"));
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const isEmailValid = validateEmail(emailInput);
 
-  if (!isEmailValid) {
+  if (!isEmailValid || !passwordInput.value) {
     Swal.fire({
       icon: "error",
       title: "Невалидни данни",
-      text: "Моля, въведете валиден e-mail.",
+      text: "Моля, въведете валиден e-mail и парола.",
     });
     return;
   }
 
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  let hashedPassword;
+  try {
+    hashedPassword = await hashPassword(password);
+  } catch (error) {
+    console.error("Грешка при хеширане:", error);
+    Swal.fire({
+      icon: "error",
+      title: "Възникна грешка",
+      text: "Паролата не можа да бъде обработена.",
+    });
+    return;
+  }
 
   try {
     await push(ref(db, "profiles"), {
       email,
-      password,
+      hashedPassword,
     });
 
     await Swal.fire({
