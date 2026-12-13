@@ -27,10 +27,14 @@
               <div class="card auth-card border-0 shadow-lg">
                 <div class="card-body p-4 p-sm-5">
                   <div class="text-center mb-4">
-                    <span class="auth-badge mb-2 d-inline-flex align-items-center justify-content-center">
+                    <span
+                      class="auth-badge mb-2 d-inline-flex align-items-center justify-content-center"
+                    >
                       <i class="fa fa-user-plus" aria-hidden="true"></i>
                     </span>
-                    <h1 class="h4 fw-bold mb-1 text-dark">Създаване на профил</h1>
+                    <h1 class="h4 fw-bold mb-1 text-dark">
+                      Създаване на профил
+                    </h1>
                   </div>
 
                   <form id="registration-form">
@@ -48,7 +52,10 @@
                     </div>
 
                     <div class="mb-4">
-                      <label for="password" class="form-label fw-medium text-dark">
+                      <label
+                        for="password"
+                        class="form-label fw-medium text-dark"
+                      >
                         Парола
                       </label>
                       <input
@@ -74,7 +81,10 @@
 
                   <div class="text-center small text-muted">
                     Вече имате профил?
-                    <a href="login.html" class="auth-link fw-semibold text-decoration-none">
+                    <a
+                      href="login.html"
+                      class="auth-link fw-semibold text-decoration-none"
+                    >
                       Вход
                     </a>
                   </div>
@@ -103,7 +113,8 @@
     </script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script type="module" src="registration.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://unpkg.com/argon2-browser@1.18.0/dist/argon2-bundled.min.js"></script>
+    <script type="module" src="registration.js"></script>
   </body>
 </html>
